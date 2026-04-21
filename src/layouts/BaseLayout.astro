@@ -1,0 +1,403 @@
+---
+
+import { SITE } from '../config.js';
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+
+const { title, description = SITE.description, ogImage, ogType = 'website', articleMeta, showAdvertBar = false } = Astro.props;
+const navPages = (await getCollection('pages')).filter(p => p.data.showInNav);
+const currentPath = Astro.url.pathname;
+
+const pageTitle   = title ? `${title} — ${SITE.name}` : SITE.name;
+const pageUrl     = new URL(Astro.url.pathname, SITE.url).href;
+const ogImageUrl  = ogImage || `${SITE.url}/og-image.svg`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={pageUrl} />
+  <!-- Open Graph -->
+  <meta property="og:site_name"   content={SITE.name} />
+  <meta property="og:type"        content={ogType} />
+  <meta property="og:url"         content={pageUrl} />
+  <meta property="og:title"       content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image"       content={ogImageUrl} />
+  {ogType === 'article' && articleMeta?.publishedTime && (
+    <meta property="article:published_time" content={articleMeta.publishedTime} />
+  )}
+  {ogType === 'article' && articleMeta?.author && (
+    <meta property="article:author" content={articleMeta.author} />
+  )}
+  {ogType === 'article' && articleMeta?.tags?.map((tag: string) => (
+    <meta property="article:tag" content={tag} />
+  ))}
+  <!-- Twitter -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImageUrl} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} Blog`} href="/rss.xml" />
+  <slot name="head" />
+
+
+  <!-- Prevent flash of wrong theme -->
+  <script is:inline>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', saved || preferred);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo">
+        <svg class="logo-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="var(--accent)"/>
+          <rect x="7" y="7" width="6" height="6" rx="1.5" fill="white"/>
+          <rect x="15" y="7" width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+          <rect x="7" y="15" width="6" height="6" rx="1.5" fill="white" opacity="0.6"/>
+          <rect x="15" y="15" width="6" height="6" rx="1.5" fill="white" opacity="0.3"/>
+        </svg>
+        {SITE.name}
+      </a>
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="/blog" class:list={['nav-link', { active: currentPath.startsWith('/blog') }]}>Blog</a>
+          {navPages.map(p => (
+            <a
+              href={`/pages/${p.id}`}
+              class:list={['nav-link', { active: currentPath === `/pages/${p.id}` }]}
+            >
+              {p.data.navLabel}
+            </a>
+          ))}
+          <a href="/submit" class:list={['nav-link', 'nav-subscribe', { active: currentPath === '/submit' }]}>Add a listing</a>
+        </nav>
+        <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon-hamburger" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+          <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <nav>
+        <a href="/blog" class:list={['mobile-nav-link', { active: currentPath.startsWith('/blog') }]}>Blog</a>
+        {navPages.map(p => (
+          <a
+            href={`/pages/${p.id}`}
+            class:list={['mobile-nav-link', { active: currentPath === `/pages/${p.id}` }]}
+          >
+            {p.data.navLabel}
+          </a>
+        ))}
+        <a href="/submit" class:list={['mobile-nav-link', 'mobile-subscribe', { active: currentPath === '/submit' }]}>Add a listing</a>
+      </nav>
+    </div>
+  </header>
+
+  {showAdvertBar && <div class="sponsor-bar">
+    <p class="sponsor-bar-text">
+      <span class="sponsor-label">Sponsored</span>
+      Want to reach thousands of readers? <a href="/advertise" class="sponsor-link">Advertise with us</a>
+    </p>
+  </div>}
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/pages/terms-and-conditions" class="footer-link">Terms and Conditions</a>
+        <span class="footer-sep">·</span>
+        <a href="/pages/privacy-policy" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">
+        © {new Date().getFullYear()} {SITE.name} · Made by <a href="https://x.com/jeffusername" class="footer-link" target="_blank" rel="noopener noreferrer">Jeff</a> · <a href="https://x.com/jeffusername" class="footer-link" target="_blank" rel="noopener noreferrer">@jeffusername</a> on X
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .logo-mark {
+    flex-shrink: 0;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .nav-subscribe {
+    background: #15171a !important;
+    color: #fff !important;
+    border-radius: var(--radius);
+    padding: 0.4rem 0.9rem !important;
+  }
+  .nav-subscribe:hover { opacity: 0.8; }
+  .nav-subscribe.active { opacity: 0.8; }
+  :global([data-theme="dark"]) .nav-subscribe {
+    background: #f0f0f2 !important;
+    color: #15171a !important;
+  }
+
+  #theme-toggle {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: none; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  #theme-toggle:hover { color: var(--text); background: var(--surface); border-color: #aaa; }
+
+  .menu-toggle {
+    display: none;
+    align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: none; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .menu-toggle:hover { color: var(--text); background: var(--surface); border-color: #aaa; }
+  .menu-toggle .icon-close { display: none; }
+  .menu-toggle.open .icon-hamburger { display: none; }
+  .menu-toggle.open .icon-close { display: block; }
+
+  .mobile-nav {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding: 0.75rem 1.25rem 1rem;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav nav {
+    display: flex; flex-direction: column; gap: 0.25rem;
+    max-width: var(--max-w); margin: 0 auto;
+  }
+  .mobile-nav-link {
+    font-size: 0.95rem; font-weight: 500; color: var(--text-muted);
+    padding: 0.6rem 0.75rem; border-radius: var(--radius-sm);
+    transition: color 0.15s, background 0.15s;
+  }
+  .mobile-nav-link:hover, .mobile-nav-link.active {
+    color: var(--text); background: var(--surface);
+  }
+  .mobile-subscribe {
+    margin-top: 0.25rem;
+    background: #15171a !important; color: #fff !important;
+    border-radius: var(--radius); text-align: center;
+    padding: 0.6rem 0.75rem !important;
+  }
+  .mobile-subscribe:hover { opacity: 0.8; background: #15171a !important; }
+  :global([data-theme="dark"]) .mobile-subscribe {
+    background: #f0f0f2 !important; color: #15171a !important;
+  }
+
+  /* Show sun in dark mode, moon in light mode */
+  :global([data-theme="dark"]) .icon-moon { display: none; }
+  :global([data-theme="dark"]) .icon-sun  { display: block; }
+  :global(:not([data-theme="dark"])) .icon-sun  { display: none; }
+  :global(:not([data-theme="dark"])) .icon-moon { display: block; }
+
+  .sponsor-bar {
+    background: #fef9ec;
+    border-bottom: 1px solid #f0e6c0;
+    padding: 0.4rem 2rem;
+    text-align: center;
+  }
+  :global([data-theme="dark"]) .sponsor-bar {
+    background: rgba(251,191,36,0.07);
+    border-bottom-color: rgba(251,191,36,0.15);
+  }
+  .sponsor-bar-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .sponsor-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 0.1rem 0.5rem;
+    border-radius: 100px;
+  }
+  :global([data-theme="dark"]) .sponsor-label {
+    color: #fbbf24;
+    background: rgba(251,191,36,0.15);
+  }
+  .sponsor-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .sponsor-link:hover { opacity: 0.75; }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    margin-top: 5rem;
+  }
+
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sep {
+    color: var(--border);
+    font-size: 0.8rem;
+  }
+
+  .footer-link {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-link:hover {
+    color: var(--text);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 0 1.25rem; }
+    .main-nav { display: none; }
+    .menu-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileNav  = document.getElementById('mobile-nav');
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileNav.setAttribute('aria-hidden', String(!isOpen));
+  });
+  // Close mobile nav when a link is clicked
+  mobileNav?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuToggle?.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      mobileNav.setAttribute('aria-hidden', 'true');
+    });
+  });
+</script>

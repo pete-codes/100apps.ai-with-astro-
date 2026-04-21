@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout title="Advertise" description="Sponsor the header banner and put your message in front of every visitor, on every page.">
+  <div class="adv-wrap">
+
+    <div class="adv-hero">
+      <div class="adv-hero-inner">
+        <p class="adv-eyebrow">Advertise</p>
+        <h1 class="adv-title">Your message on every single page</h1>
+        <p class="adv-sub">Sponsor the banner pinned to the top of every page on this site. Every visitor — whether they're browsing the directory, reading the blog, or checking out any other page — sees your sentence and your link.</p>
+        <a href="" class="buy-btn" target="_blank" rel="noopener">Buy the banner slot</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">What you get</h2>
+      <div class="what-list">
+        <div class="what-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>One sentence and a link, pinned to the header banner on <strong>every page</strong> of the site</span>
+        </div>
+        <div class="what-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Seen by every visitor regardless of where they land — directory, blog, or any other page</span>
+        </div>
+        <div class="what-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Maximum visibility — sits above everything else, including the navigation</span>
+        </div>
+        <div class="what-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Only one sponsor at a time — no competing messages, no banner rotation</span>
+        </div>
+        <div class="what-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Live within 24 hours of payment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3 class="step-title">Buy the slot</h3>
+            <p class="step-text">One payment secures your banner for the agreed period. No recurring charges.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3 class="step-title">Send your copy</h3>
+            <p class="step-text">Send us one sentence and the URL you want to link to. That's it — keep it short and punchy.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3 class="step-title">Go live</h3>
+            <p class="step-text">Your banner goes live within 24 hours and appears at the top of every page for the full duration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2 class="cta-title">Ready to be seen everywhere?</h2>
+      <p class="cta-sub">One slot available at a time. Get in touch to check availability.</p>
+      <a href="" class="buy-btn" target="_blank" rel="noopener">Buy the banner slot</a>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .adv-wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* Hero */
+  .adv-hero {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3.5rem;
+  }
+
+  .adv-hero-inner {
+    max-width: 620px;
+  }
+
+  .adv-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .adv-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .adv-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  /* Buy button */
+  .buy-btn {
+    display: inline-block;
+    background: var(--text);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .buy-btn:hover { opacity: 0.8; }
+  :global([data-theme="dark"]) .buy-btn { color: var(--bg); }
+
+  /* Sections */
+  .section {
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  /* What you get */
+  .what-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+  }
+
+  .what-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .what-item svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--text);
+  }
+
+  .what-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* How it works */
+  .how-it-works {
+    margin-bottom: 4rem;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 560px;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .step-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .step-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* CTA box */
+  .cta-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-sub {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .adv-wrap { padding: 0 1.25rem 4rem; }
+    .adv-hero { padding: 3rem 0 2.5rem; }
+    .cta-box { padding: 2rem 1.5rem; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+---
+
+<BaseLayout title="Subscribe" description="Get new posts by email.">
+  <div class="subscribe-wrap">
+    <div class="subscribe-inner">
+      <h1 class="subscribe-title">Stay in the loop</h1>
+      <p class="subscribe-sub">
+        New posts delivered straight to your inbox when they're ready.
+        No spam, no noise — just writing.
+      </p>
+      <EmailSignup
+        heading=""
+        subtext="Unsubscribe any time, one click."
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .subscribe-wrap {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+  }
+
+  .subscribe-inner {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .subscribe-title {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .subscribe-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+</style>

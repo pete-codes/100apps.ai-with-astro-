@@ -1,0 +1,161 @@
+---
+/**
+ * Email signup form — works with any newsletter provider.
+ *
+ * HOW TO CONFIGURE:
+ * Set your form action URL and field name in src/config.js
+ *
+ * Kit (ConvertKit):   action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions"  field="email_address"
+ * Beehiiv:            action="https://embeds.beehiiv.com/YOUR_FORM_ID"                field="email"
+ * Mailchimp:          action="https://YOUR_LIST.us1.list-manage.com/subscribe/post"   field="EMAIL"
+ * Substack:           Just link to your substack.com/subscribe URL instead
+ *
+ * Props:
+ *   heading  — override the heading text
+ *   subtext  — override the subtext
+ *   compact  — true for inline/footer variant, false (default) for full card
+ */
+
+import { NEWSLETTER } from '../config.js';
+
+const {
+  heading  = 'Get new posts by email',
+  subtext  = 'No spam. Unsubscribe any time.',
+  compact  = false,
+} = Astro.props;
+---
+
+<div class:list={['signup-wrap', { compact }]}>
+  {!compact && <p class="signup-heading">{heading}</p>}
+  {!compact && <p class="signup-sub">{subtext}</p>}
+
+  {NEWSLETTER.url ? (
+    <form
+      class="signup-form"
+      action={NEWSLETTER.url}
+      method="post"
+      target="_blank"
+    >
+      <input
+        type="email"
+        name={NEWSLETTER.emailField}
+        placeholder="you@example.com"
+        required
+        autocomplete="email"
+        aria-label="Email address"
+      />
+      {/* Some providers need hidden fields — add them here */}
+      {NEWSLETTER.hiddenFields && Object.entries(NEWSLETTER.hiddenFields).map(([name, value]) => (
+        <input type="hidden" name={name} value={value} />
+      ))}
+      <button type="submit">Subscribe</button>
+    </form>
+  ) : (
+    <p class="signup-not-configured">
+      ⚙️ Add your newsletter URL to <code>src/config.js</code> to enable signups.
+    </p>
+  )}
+
+  {compact && <p class="signup-sub">{subtext}</p>}
+</div>
+
+<style>
+  .signup-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align: center;
+    max-width: var(--content-w);
+    margin: 3rem auto 0;
+  }
+
+  .signup-wrap.compact {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    margin: 0;
+    max-width: none;
+  }
+
+  .signup-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .signup-sub {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.6rem;
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .compact .signup-form {
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    height: 44px;
+    padding: 0 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .signup-form input[type="email"]:focus {
+    border-color: #aaa;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+  }
+
+  .signup-form input::placeholder { color: var(--text-light); }
+
+  .signup-form button {
+    height: 44px;
+    padding: 0 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--text);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+
+  .signup-form button:hover { opacity: 0.8; }
+
+  .signup-not-configured {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+
+  .signup-not-configured code {
+    font-family: monospace;
+    background: var(--tag-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+interface Props {
+  prevUrl?: string | undefined;
+  nextUrl?: string | undefined;
+  currentPage: number;
+  lastPage: number;
+}
+const { prevUrl, nextUrl, currentPage, lastPage } = Astro.props;
+---
+
+{lastPage > 1 && (
+  <nav class="pagination" aria-label="Pagination">
+    {prevUrl
+      ? <a href={prevUrl} class="page-btn">← Previous</a>
+      : <span class="page-btn disabled">← Previous</span>
+    }
+    <span class="page-info">Page {currentPage} of {lastPage}</span>
+    {nextUrl
+      ? <a href={nextUrl} class="page-btn">Next →</a>
+      : <span class="page-btn disabled">Next →</span>
+    }
+  </nav>
+)}
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .page-btn {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  a.page-btn:hover {
+    background: var(--surface);
+    border-color: var(--text-light);
+  }
+  .page-btn.disabled {
+    color: var(--text-light);
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  .page-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

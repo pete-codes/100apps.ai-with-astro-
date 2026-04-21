@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = (await getCollection('blog-posts')).sort(
+    (a, b) => new Date(b.data.date) - new Date(a.data.date)
+  );
+  return paginate(posts, { pageSize: 40 });
+}
+
+const { page } = Astro.props;
+const pageTitle = page.currentPage > 1 ? `Blog — Page ${page.currentPage}` : 'Blog';
+
+function formatDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric',
+  });
+}
+function readingTime(content) {
+  return Math.max(1, Math.round((content ?? '').split(/\s+/).length / 200));
+}
+---
+
+<BaseLayout title={pageTitle} description="Thoughts, notes, and longer writing.">
+  <Fragment slot="head">
+    {page.url.prev && <link rel="prev" href={page.url.prev} />}
+    {page.url.next && <link rel="next" href={page.url.next} />}
+  </Fragment>
+
+  <section class="posts-section">
+    <div class="posts-wrap">
+
+      <div class="page-header">
+        <h1 class="page-title">Blog</h1>
+        <p class="page-sub">Thoughts, notes, and longer writing.</p>
+      </div>
+
+      {page.data.length === 0 ? (
+        <div class="empty-state">
+          <p class="empty-title">No posts yet</p>
+          <p class="empty-sub">Add <code>.md</code> files to the <code>blog-posts/</code> folder to get started.</p>
+        </div>
+      ) : (
+        <div class="post-list">
+          {page.data.map(post => (
+            <a href={`/blog/${post.id}`} class="post-row">
+              <div class="row-main">
+                <h2 class="row-title">{post.data.title}</h2>
+                {post.data.excerpt && <p class="row-excerpt">{post.data.excerpt}</p>}
+              </div>
+              <div class="row-meta">
+                <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+                <span class="dot">·</span>
+                <span>{readingTime(post.body)} min</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <Pagination
+        prevUrl={page.url.prev}
+        nextUrl={page.url.next}
+        currentPage={page.currentPage}
+        lastPage={page.lastPage}
+      />
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .posts-section { padding: 3rem 0 5rem; }
+  .posts-wrap { max-width: var(--content-w); margin: 0 auto; padding: 0 2rem; }
+
+  .page-header { margin-bottom: 2.5rem; }
+  .page-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.4rem; }
+  .page-sub { font-size: 1rem; color: var(--text-muted); }
+
+  .post-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+
+  .post-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 2rem; padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .post-row:hover { opacity: 0.7; }
+
+  .row-main { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .row-title { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .row-excerpt { font-size: 0.875rem; color: var(--text-muted); line-height: 1.55; }
+
+  .row-meta {
+    display: flex; align-items: center; gap: 0.35rem;
+    font-size: 0.8rem; color: var(--text-light);
+    white-space: nowrap; padding-top: 0.2rem; flex-shrink: 0;
+  }
+  .dot { color: var(--border); }
+
+  .empty-state { text-align: center; padding: 5rem 2rem; }
+  .empty-title { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+  .empty-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .empty-sub code { font-family: monospace; background: var(--tag-bg); padding: 0.1em 0.4em; border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    .posts-wrap { padding: 0 1.25rem; }
+    .post-row { flex-direction: column; gap: 0.5rem; }
+    .row-meta { padding-top: 0; }
+  }
+</style>
