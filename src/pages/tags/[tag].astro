@@ -13,14 +13,23 @@ export async function getStaticPaths() {
 }
 
 const { tag: tagParam } = Astro.params;
-const posts = (await getCollection('posts')).filter(p => p.data.tags.some(t => tagSlug(t) === tagParam));
-const allTags = [...new Set((await getCollection('posts')).flatMap(p => p.data.tags))].sort();
+const allPostsSorted = (await getCollection('posts')).sort(
+  (a, b) => new Date(b.data.date) - new Date(a.data.date)
+);
+const posts = allPostsSorted.filter(p => p.data.tags.some(t => tagSlug(t) === tagParam));
+const allTags = [...new Set(allPostsSorted.flatMap(p => p.data.tags))].sort();
 
 const { tag } = Astro.props;
 const displayTag = tag ?? tagParam;
 
 const metaTitle       = `${displayTag} — ${SITE.name}`;
 const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 ? 's' : ''} tagged "${displayTag}" on ${SITE.name}.`;
+
+const TIER_PRICES = [10000, 7500, 5000, 3000, 2000, 1000, 750, 500, 250, 100];
+function getSlotPrice(index: number): string {
+  const tierIndex = Math.min(Math.floor(index / 10), TIER_PRICES.length - 1);
+  return TIER_PRICES[tierIndex].toLocaleString('en-US');
+}
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription}>
@@ -45,9 +54,11 @@ const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 
       </div>
 
       <div class="post-grid">
-        {posts.map(post => (
-          <div class="post-card">
-            <a href={`/posts/${post.id}`} class="card-link">
+        {posts.map(post => {
+          const slotIndex = allPostsSorted.findIndex(p => p.id === post.id);
+          return (
+            <div class="post-card">
+              <a href={`/posts/${post.id}`} class="card-stretch" aria-label={post.data.title}></a>
               {post.data.coverImage && (
                 <div class="card-image">
                   <img src={post.data.coverImage} alt={post.data.title} loading="lazy" />
@@ -56,15 +67,21 @@ const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 
               <div class="card-body">
                 <div class="tag-row">
                   {post.data.tags[0] && (
-                    <a href={`/tags/${tagSlug(post.data.tags[0])}`} class="tag-pill">{post.data.tags[0]}</a>
+                    <span class="tag-pill">{post.data.tags[0]}</span>
                   )}
-                  {post.data.promoted && <span class="promoted-badge">Promoted</span>}
                 </div>
                 <h2 class="card-title">{post.data.title}</h2>
+                {post.data.excerpt && <p class="card-excerpt">{post.data.excerpt}</p>}
+                <div class="card-footer">
+                  <span class="cta-inline">Check it out →</span>
+                  <a href="https://buy.stripe.com/test_placeholder" class="steal-slot-badge" target="_blank" rel="noopener">
+                    Steal this slot — <span class="slot-price">${getSlotPrice(slotIndex >= 0 ? slotIndex : 0)}</span>
+                  </a>
+                </div>
               </div>
-            </a>
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
 
     </div>
@@ -110,7 +127,7 @@ const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 
   .filter-tag.active { background: #15171a; color: #fff; border-color: #15171a; }
   :global([data-theme="dark"]) .filter-tag.active { background: #f0f0f2; color: #15171a; border-color: #f0f0f2; }
 
-  .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .post-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
 
   .post-card {
     position: relative;
@@ -121,16 +138,16 @@ const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 
   }
   .post-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
 
-  .card-link {
-    display: flex; flex-direction: column; flex: 1;
-    text-decoration: none; color: inherit;
+  .card-stretch {
+    position: absolute; inset: 0; z-index: 0;
   }
 
   .card-image { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
   .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .post-card:hover .card-image img { transform: scale(1.04); }
 
-  .card-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .card-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
 
   .tag-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 
@@ -139,27 +156,32 @@ const metaDescription = `Browse all ${posts.length} listing${posts.length !== 1 
     letter-spacing: 0.03em; text-transform: uppercase;
     color: var(--text-muted); background: var(--tag-bg);
     padding: 0.25rem 0.65rem; border-radius: 100px; width: fit-content;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-  }
-  .tag-pill:hover { background: var(--border); color: var(--text); }
-
-  .promoted-badge {
-    display: inline-block; font-size: 0.68rem; font-weight: 700;
-    letter-spacing: 0.04em; text-transform: uppercase;
-    color: #b45309; background: #fef3c7;
-    padding: 0.2rem 0.6rem; border-radius: 100px;
-  }
-  :global([data-theme="dark"]) .promoted-badge {
-    color: #fbbf24; background: rgba(251,191,36,0.15);
   }
 
   .card-title { font-size: 1.05rem; line-height: 1.35; color: var(--text); font-weight: 700; }
+  .card-excerpt { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
 
-  @media (max-width: 900px) { .post-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+  .cta-inline {
+    font-size: 0.8rem; font-weight: 600; color: var(--text);
+  }
+
+  .steal-slot-badge {
+    position: relative; z-index: 1;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.01em;
+    background: #15171a; color: #fff;
+    padding: 0.3rem 0.6rem; margin-left: -0.6rem; border-radius: var(--radius);
+    text-decoration: none; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  :global([data-theme="dark"]) .steal-slot-badge { background: #f0f0f2; color: #15171a; }
+  .slot-price { color: #4ade80; }
+  :global([data-theme="dark"]) .slot-price { color: #16a34a; }
+
+  @media (max-width: 1200px) { .post-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 960px)  { .post-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px)  { .post-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
   @media (max-width: 600px) {
     .posts-wrap { padding: 0 1.25rem; }
     .posts-section { padding: 2rem 0 4rem; }
-    .post-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .post-grid { grid-template-columns: 1fr; gap: 1rem; }
   }
 </style>

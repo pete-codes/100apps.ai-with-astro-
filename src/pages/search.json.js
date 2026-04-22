@@ -9,7 +9,7 @@ export async function GET() {
   );
 
   const data = [
-    ...posts.map(p => ({
+    ...posts.map((p, i) => ({
       type: 'post',
       title: p.data.title,
       excerpt: p.data.excerpt ?? '',
@@ -17,6 +17,7 @@ export async function GET() {
       url: `/posts/${p.id}`,
       siteUrl: p.data.url ?? null,
       coverImage: p.data.coverImage ?? null,
+      slotIndex: i,
     })),
     ...blogPosts.map(p => ({
       type: 'blog',
