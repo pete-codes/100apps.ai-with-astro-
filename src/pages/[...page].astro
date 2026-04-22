@@ -321,41 +321,41 @@ function getSlotPrice(index: number): string {
 
   .post-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
 
-  .post-card {
+  :global(.post-card) {
     position: relative;
     display: flex; flex-direction: column;
     border-radius: var(--radius-lg); overflow: hidden;
     border: 1px solid var(--border);
     transition: box-shadow 0.2s, transform 0.2s; background: var(--bg);
   }
-  .post-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  :global(.post-card:hover) { box-shadow: 0 4px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
 
-  .card-stretch {
+  :global(.card-stretch) {
     position: absolute; inset: 0; z-index: 0;
   }
 
-  .card-image { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
-  .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .post-card:hover .card-image img { transform: scale(1.04); }
+  :global(.card-image) { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
+  :global(.card-image img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  :global(.post-card:hover .card-image img) { transform: scale(1.04); }
 
-  .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-  .card-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: auto; }
+  :global(.card-body) { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  :global(.card-footer) { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: auto; }
 
-  .tag-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  :global(.tag-row) { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 
-  .tag-pill {
+  :global(.tag-pill) {
     display: inline-block; font-size: 0.72rem; font-weight: 600;
     letter-spacing: 0.03em; text-transform: uppercase;
     color: var(--text-muted); background: var(--tag-bg);
     padding: 0.25rem 0.65rem; border-radius: 100px; width: fit-content;
   }
 
-  .card-title { font-size: 1.05rem; line-height: 1.35; color: var(--text); font-weight: 700; }
-  .card-excerpt {
+  :global(.card-title) { font-size: 1.05rem; line-height: 1.35; color: var(--text); font-weight: 700; }
+  :global(.card-excerpt) {
     font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; flex: 1;
   }
 
-  .cta-inline {
+  :global(.cta-inline) {
     font-size: 0.8rem; font-weight: 600; color: var(--text);
   }
 
