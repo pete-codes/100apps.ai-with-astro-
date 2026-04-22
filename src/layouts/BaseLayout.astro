@@ -71,7 +71,6 @@ const ogImageUrl  = ogImage || `${SITE.url}/og-image.svg`;
       </a>
       <div class="header-right">
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="/blog" class:list={['nav-link', { active: currentPath.startsWith('/blog') }]}>Blog</a>
           {navPages.map(p => (
             <a
               href={`/pages/${p.id}`}
@@ -104,7 +103,6 @@ const ogImageUrl  = ogImage || `${SITE.url}/og-image.svg`;
     </div>
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
       <nav>
-        <a href="/blog" class:list={['mobile-nav-link', { active: currentPath.startsWith('/blog') }]}>Blog</a>
         {navPages.map(p => (
           <a
             href={`/pages/${p.id}`}
@@ -118,12 +116,6 @@ const ogImageUrl  = ogImage || `${SITE.url}/og-image.svg`;
     </div>
   </header>
 
-  {showAdvertBar && <div class="sponsor-bar">
-    <p class="sponsor-bar-text">
-      <span class="sponsor-label">Sponsored</span>
-      Want to reach thousands of readers? <a href="/advertise" class="sponsor-link">Advertise with us</a>
-    </p>
-  </div>}
 
   <main>
     <slot />

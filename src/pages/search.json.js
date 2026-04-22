@@ -15,6 +15,7 @@ export async function GET() {
       excerpt: p.data.excerpt ?? '',
       tags: p.data.tags ?? [],
       url: `/posts/${p.id}`,
+      siteUrl: p.data.url ?? null,
       coverImage: p.data.coverImage ?? null,
     })),
     ...blogPosts.map(p => ({

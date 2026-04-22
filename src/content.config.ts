@@ -10,6 +10,7 @@ const posts = defineCollection({
     excerpt: z.string().optional().default(''),
     tags: z.array(z.string()).optional().default([]),
     coverImage: z.string().optional().default(''),
+    url: z.string().optional().default(''),
     promoted: z.boolean().optional().default(false),
     ogType: z.enum(['website', 'article']).optional().default('website'),
   }),

@@ -50,7 +50,7 @@ export function tagSlug(tag) {
  * SITE METADATA
  */
 export const SITE = {
-  name:        'Directory theme.',
-  description: 'A list of things .',
-  url:         'https://example.com',
+  name:        '100apps.ai',
+  description: 'The best 100 AI apps — from coding to video, writing to productivity.',
+  url:         'https://100apps.ai',
 };

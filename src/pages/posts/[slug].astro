@@ -58,21 +58,18 @@ function readingTime(content) {
         )}
         <h1 class="article-title">{post.data.title}</h1>
         {post.data.excerpt && <p class="article-excerpt">{post.data.excerpt}</p>}
-        <div class="article-byline">
-          <div class="byline-avatar">{post.data.author.charAt(0)}</div>
-          <div class="byline-info">
-            <span class="byline-name">{post.data.author}</span>
-            <div class="byline-meta">
-              <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-              <span class="dot">·</span>
-              <span>{readingTime(post.body)} min read</span>
-            </div>
-          </div>
-        </div>
       </div>
     </header>
 
     <div class="article-body"><Content /></div>
+
+    {post.data.url && (
+      <div class="article-cta">
+        <a href={post.data.url} target="_blank" rel="noopener noreferrer" class="cta-button">
+          Visit the website
+        </a>
+      </div>
+    )}
 
     <nav class="article-nav">
       <div class="nav-inner">
@@ -159,6 +156,18 @@ function readingTime(content) {
   }
   .article-body :global(hr) { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
   .article-body :global(img) { max-width: 100%; border-radius: var(--radius); display: block; margin: 2rem auto; }
+
+  .article-cta {
+    max-width: var(--content-w); margin: 0 auto 3rem; padding: 0 2rem;
+  }
+  .cta-button {
+    display: inline-block; font-size: 0.9rem; font-weight: 600;
+    color: #fff; background: #15171a;
+    padding: 0.65rem 1.5rem; border-radius: var(--radius);
+    text-decoration: none; transition: opacity 0.15s;
+  }
+  .cta-button:hover { opacity: 0.8; }
+  :global([data-theme="dark"]) .cta-button { color: #15171a; background: #f0f0f2; }
 
   .article-nav { border-top: 1px solid var(--border); padding: 3rem 2rem; }
   .nav-inner { max-width: var(--content-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
