@@ -4,17 +4,27 @@ navLabel: "About"
 showInNav: true
 ---
 
-## Hello, I'm Pete
+## The Best AI Apps, All in One Place
 
-I'm a designer and developer based in Edinburgh. I write about design systems, web performance, and building things on the internet.
+This website is a curated directory of the best AI-powered apps on the internet. Whether you're looking for tools to build, create, or automate — if it's worth knowing about, it's here.
 
-This site is built with Astro and driven entirely by markdown files — no database, no CMS, no fuss. Add a `.md` file to `src/content/posts/`, push to git, done.
+## Grab a Piece of Internet History
 
+We're offering a limited number of permanent listings for companies and products that want to be part of this directory.
 
-## What I Work On
+**Pay once. Listed forever.**
 
-By day I work on product design at a small SaaS company. By night I tinker with side projects, contribute to open source, and occasionally write here.
+No subscriptions. No renewals. No disappearing when you stop paying. Your spot is yours permanently — a piece of internet history that will still be here years from now.
 
-## Get In Touch
+## Why Get Listed?
 
-You can find me on GitHub or drop me an email at hello@example.com.
+- Permanent, do-follow backlink from a focused AI directory
+- Reach an audience actively searching for AI tools
+- One-time payment, no ongoing costs
+- Early spots are the best spots
+
+## Get Listed
+
+Interested in securing your spot? Get in touch and we'll sort you out.
+
+<a href="/submit" class="about-cta-btn">Buy a listing →</a>
